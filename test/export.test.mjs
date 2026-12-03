@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+import { features, tempDirectory } from './helpers/fixture.mjs';
 import { exportGeoJSON } from '../dist/index.js';
 
 async function makeFeed(directory, name) {
@@ -30,8 +30,7 @@ async function makeFeed(directory, name) {
 }
 
 async function setup(t) {
-  const tmp = await mkdtemp(path.join(tmpdir(), 'gtfs-geojson-test-'));
-  t.after(() => rm(tmp, { recursive: true, force: true }));
+  const tmp = await tempDirectory(t);
   await makeFeed(path.join(tmp, 'North'), 'North');
   return {
     tmp,
@@ -40,11 +39,6 @@ async function setup(t) {
   };
 }
 const cli = new URL('../dist/bin/gtfs-to-geojson.js', import.meta.url).pathname;
-async function features(out, file) {
-  const collection = JSON.parse(await readFile(path.join(out, file), 'utf8'));
-  assert.equal(collection.type, 'FeatureCollection');
-  return collection.features;
-}
 test('isolates shared IDs across sources, routes, directions and archives', async (t) => {
   const { tmp, source, out } = await setup(t);
   await makeFeed(path.join(tmp, 'South'), 'South');
@@ -65,6 +59,12 @@ test('isolates shared IDs across sources, routes, directions and archives', asyn
     .split('\n')
     .sort();
   assert.deepEqual(entries, result.files);
+  for (const file of entries) {
+    assert.deepEqual(
+      execFileSync('unzip', ['-p', result.archivePath, file]),
+      await readFile(path.join(out, file)),
+    );
+  }
   for (const sourceId of ['north', 'south']) {
     for (const dir of [0, 1]) {
       const folder = sourceId + '/route-direction/R/' + dir + '/';
