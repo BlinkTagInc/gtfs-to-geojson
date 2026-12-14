@@ -1,6 +1,6 @@
 {
   "name": "gtfs-to-geojson",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "private": false,
   "description": "Export GTFS Schedule data as GIS-ready GeoJSON layers.",
   "keywords": [
