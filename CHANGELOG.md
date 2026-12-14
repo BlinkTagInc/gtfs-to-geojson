@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Use pnpm for the prepack build and for packing the release smoke test tarball. The test still installs the tarball with npm.
+- CI updates
+
+### Updated
+
+- Dependency updates
+- Update GitHub Actions to use latest versions
+
 ## [4.0.2] - 2026-12-03
 
 ### Updated

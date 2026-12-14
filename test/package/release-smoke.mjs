@@ -10,22 +10,13 @@ test('packed ESM entry, types, CLI and samples', async (t) => {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const temp = await mkdtemp(path.join(tmpdir(), 'geojson-package-'));
   t.after(() => rm(temp, { recursive: true, force: true }));
-  const packed = JSON.parse(
+  const pack = JSON.parse(
     execFileSync(
-      'npm',
-      [
-        'pack',
-        '--json',
-        '--cache',
-        path.join(temp, 'npm-cache'),
-        '--pack-destination',
-        temp,
-        '--ignore-scripts',
-      ],
+      'pnpm',
+      ['pack', '--json', '--pack-destination', temp, '--ignore-scripts'],
       { cwd: root, encoding: 'utf8' },
     ),
   );
-  const [pack] = Object.values(packed);
   const installed = path.join(temp, 'node_modules', 'gtfs-to-geojson');
   await writeFile(path.join(temp, 'package.json'), '{"private":true}');
   execFileSync(
