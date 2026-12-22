@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.4] - 2026-12-22
+
 ### Updated
 
 - Dependency updates
@@ -526,7 +528,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated dependencies to fix issue with geojson consolidation
 
-[Unreleased]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.3...main
+[Unreleased]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.4...main
+[4.0.4]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.3...4.0.4
 [4.0.3]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.2...4.0.3
 [4.0.2]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.1...4.0.2
 [4.0.1]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.0...4.0.1
