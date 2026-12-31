@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.5] - 2026-12-30
+
 ### Changed
 
 - Use yauzl and yazl instead of archiver
@@ -536,7 +538,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated dependencies to fix issue with geojson consolidation
 
-[Unreleased]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.4...main
+[Unreleased]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.5...main
+[4.0.5]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.4...4.0.5
 [4.0.4]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.3...4.0.4
 [4.0.3]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.2...4.0.3
 [4.0.2]: https://github.com/BlinkTagInc/gtfs-to-geojson/compare/4.0.1...4.0.2
