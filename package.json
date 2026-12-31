@@ -62,23 +62,24 @@
     "@turf/helpers": "7.5.1",
     "@turf/meta": "7.5.1",
     "@turf/union": "7.5.1",
-    "archiver": "8.0.0",
-    "gtfs": "5.0.0-beta.5"
+    "gtfs": "5.0.0-beta.6",
+    "yazl": "3.3.1"
   },
   "devDependencies": {
-    "@types/archiver": "8.0.0",
     "@types/geojson": "7946.0.16",
     "@types/node": "26",
+    "@types/yazl": "3.3.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "prettier": "3.10.3",
-    "tsdown": "0.23.11",
+    "tsdown": "0.23.13",
     "typescript": "7.1.2",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "release-it": "^21.3.0",
     "@release-it/keep-a-changelog": "^8.0.1",
     "publint": "^0.3.25",
-    "@arethetypeswrong/core": "^0.18.5"
+    "@arethetypeswrong/core": "^0.18.5",
+    "yauzl": "3.4.0"
   },
   "engines": {
     "node": ">=24.22.3"
@@ -140,5 +141,5 @@
     "./package.json": "./package.json"
   },
   "sideEffects": false,
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }

@@ -3,7 +3,11 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
-import { features, tempDirectory } from './helpers/fixture.mjs';
+import {
+  assertArchiveMatchesFiles,
+  features,
+  tempDirectory,
+} from './helpers/fixture.mjs';
 import { exportGeoJSON } from '../dist/index.js';
 
 async function makeFeed(directory, name) {
@@ -52,19 +56,7 @@ test('isolates shared IDs across sources, routes, directions and archives', asyn
     export: { outputDirectory: out, groupBy: 'route-direction', archive: true },
   });
   assert.equal(result.files.length, 8);
-  const entries = execFileSync('unzip', ['-Z1', result.archivePath], {
-    encoding: 'utf8',
-  })
-    .trim()
-    .split('\n')
-    .sort();
-  assert.deepEqual(entries, result.files);
-  for (const file of entries) {
-    assert.deepEqual(
-      execFileSync('unzip', ['-p', result.archivePath, file]),
-      await readFile(path.join(out, file)),
-    );
-  }
+  await assertArchiveMatchesFiles(result);
   for (const sourceId of ['north', 'south']) {
     for (const dir of [0, 1]) {
       const folder = sourceId + '/route-direction/R/' + dir + '/';

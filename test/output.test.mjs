@@ -102,6 +102,22 @@ test('protects unowned directories, invalid manifests and existing exports', asy
   assert.deepEqual(manifest.files, first.files);
 });
 
+test('a missing archive input preserves the published dataset and cleans up staging', async (t) => {
+  const tmp = await tempDirectory(t);
+  const out = path.join(tmp, 'out');
+  await writeDataset(out, false, true, async (stage) => {
+    await writeFile(path.join(stage, 'layer.geojson'), 'original');
+    return ['layer.geojson'];
+  });
+  const original = await readFile(path.join(out, 'geojson.zip'));
+  await assert.rejects(
+    writeDataset(out, true, true, async () => ['missing.geojson']),
+    { code: 'ENOENT' },
+  );
+  assert.deepEqual(await readFile(path.join(out, 'geojson.zip')), original);
+  assert.deepEqual(await readdir(tmp), ['out']);
+});
+
 test('simultaneous writers and interrupted replacement preserve the published dataset and permit retry', async (t) => {
   const tmp = await tempDirectory(t);
   const out = path.join(tmp, 'out');

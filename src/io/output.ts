@@ -9,10 +9,8 @@ import {
   lstat,
   writeFile,
 } from 'node:fs/promises';
-import { createWriteStream } from 'node:fs';
 import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
-import { ZipArchive } from 'archiver';
+import { archiveFiles } from './zip.ts';
 
 export function createComponentEncoder() {
   const assigned = new Map<string, string>();
@@ -34,19 +32,6 @@ export function createComponentEncoder() {
       prefix + '~' + createHash('sha256').update(id).digest('hex').slice(0, 20)
     );
   };
-}
-
-export async function archiveFiles(directory: string, files: string[]) {
-  const archive = new ZipArchive();
-  const done = pipeline(
-    archive,
-    createWriteStream(path.join(directory, 'geojson.zip')),
-  );
-  archive.on('warning', (error) => archive.destroy(error));
-  for (const name of files) {
-    archive.file(path.join(directory, name), { name });
-  }
-  await Promise.all([done, archive.finalize()]);
 }
 
 const manifest = 'geojson-manifest.json';

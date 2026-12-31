@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { assertArchiveMatchesFiles } from '../helpers/fixture.mjs';
 
 test('packed ESM entry, types, CLI and samples', async (t) => {
   const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -47,6 +48,7 @@ test('packed ESM entry, types, CLI and samples', async (t) => {
     execFileSync(process.execPath, [cli, '-v'], { encoding: 'utf8' }).trim(),
     pack.version,
   );
+  const outputDirectory = path.join(temp, 'out');
   execFileSync(
     process.execPath,
     [
@@ -54,7 +56,8 @@ test('packed ESM entry, types, CLI and samples', async (t) => {
       '--input',
       path.join(root, 'test/fixtures/caltrain_20160406.zip'),
       '--output',
-      path.join(temp, 'out'),
+      outputDirectory,
+      '--archive',
       '--log-level',
       'silent',
     ],
@@ -62,8 +65,16 @@ test('packed ESM entry, types, CLI and samples', async (t) => {
   );
   assert.equal(
     JSON.parse(
-      await readFile(path.join(temp, 'out/default/stop-points.geojson')),
+      await readFile(path.join(outputDirectory, 'default/stop-points.geojson')),
     ).features.length,
     64,
   );
+  const { files } = JSON.parse(
+    await readFile(path.join(outputDirectory, 'geojson-manifest.json')),
+  );
+  await assertArchiveMatchesFiles({
+    archivePath: path.join(outputDirectory, 'geojson.zip'),
+    outputDirectory,
+    files,
+  });
 });
